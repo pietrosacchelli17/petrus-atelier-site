@@ -47,47 +47,55 @@ if (cap && count && panels.length) {
   addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
 })();
 
-// Photo stage: the photographs change by themselves, with their name and a link to the photo.
+// Photo field: photographs float at three depths. The mouse shifts them (nearer ones more), hover brings one
+// forward and names it; on touch screens, one comes forward on its own every few seconds. Click opens the photo.
 (() => {
-  const st = document.querySelector('[data-stage]');
-  if (!st) return;
-  const imgs = [...st.querySelectorAll('[data-imgs] img')];
-  const text = st.querySelector('[data-text]'), meta = st.querySelector('[data-meta]'), title = st.querySelector('[data-title]');
-  const link = st.querySelector('[data-link]'), count = st.querySelector('[data-count]');
+  const field = document.querySelector('[data-field]');
+  if (!field) return;
+  const items = [...field.querySelectorAll('.fp')];
+  const meta = field.querySelector('[data-meta]'), title = field.querySelector('[data-title]');
+  const link = field.querySelector('[data-link]'), count = field.querySelector('[data-count]'), text = field.querySelector('[data-text]');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let cur = 0, timer = 0, touchX = null;
+  const hover = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const pad = n => String(n).padStart(2, '0');
-  const show = k => {
-    k = (k + imgs.length) % imgs.length;
-    if (k === cur) return;
-    const prev = imgs[cur];
-    prev.classList.remove('on'); prev.classList.add('off');
-    setTimeout(() => prev.classList.remove('off'), 1700);
-    imgs[k].classList.add('on');
-    cur = k;
+  let cur = -1, timer = 0;
+  const name = k => {
+    const it = items[k];
     text.classList.add('swap');
     setTimeout(() => {
-      const im = imgs[k];
-      meta.textContent = im.dataset.place; title.textContent = im.dataset.name; link.href = im.dataset.go;
-      count.textContent = `${pad(k + 1)} / ${pad(imgs.length)}`;
+      meta.textContent = it.dataset.place; title.textContent = it.dataset.name; link.href = it.href;
+      count.textContent = `${pad(k + 1)} / ${pad(items.length)}`;
       text.classList.remove('swap');
-    }, 350);
+    }, 200);
   };
-  const start = () => { if (!still) timer = setInterval(() => show(cur + 1), 5000); };
-  const stop = () => clearInterval(timer);
-  const go = d => { stop(); show(cur + d); start(); };
-  imgs[0].classList.add('on');
-  imgs.forEach(im => im.addEventListener('click', () => go(1)));
-  addEventListener('keydown', e => {
-    if (document.body.classList.contains('menu-open')) return;
-    if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1);
-  });
-  st.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
-  st.addEventListener('touchend', e => {
-    if (touchX === null) return;
-    const dx = e.changedTouches[0].clientX - touchX;
-    if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
-    touchX = null;
-  });
-  start();
+  const focus = k => {
+    items.forEach((it, i) => it.classList.toggle('on', i === k));
+    field.classList.toggle('has-focus', k >= 0);
+    if (k >= 0 && k !== cur) name(k);
+    cur = k;
+  };
+  if (hover) {
+    let raf = 0, mx = 0, my = 0;
+    const draw = () => {
+      items.forEach(it => {
+        const d = it.classList.contains('d0') ? 26 : it.classList.contains('d1') ? 14 : 6;
+        it.style.setProperty('--px', (mx * d) + 'px'); it.style.setProperty('--py', (my * d) + 'px');
+      });
+      raf = 0;
+    };
+    field.addEventListener('mousemove', e => {
+      const r = field.getBoundingClientRect();
+      mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5;
+      if (!still && !raf) raf = requestAnimationFrame(draw);
+    }, { passive: true });
+    items.forEach((it, i) => it.addEventListener('mouseenter', () => focus(i)));
+    field.addEventListener('mouseleave', () => focus(-1));
+  } else {
+    const visible = items.filter(it => getComputedStyle(it).display !== 'none');
+    let k = 0;
+    const step = () => { focus(items.indexOf(visible[k % visible.length])); k++; };
+    step();
+    if (!still) timer = setInterval(step, 3600);
+    items.forEach((it, i) => it.addEventListener('touchstart', () => { clearInterval(timer); focus(i); }, { passive: true }));
+  }
 })();

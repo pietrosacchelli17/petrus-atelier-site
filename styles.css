@@ -383,3 +383,56 @@ html,body{overflow-x:clip;overscroll-behavior-x:none}
 /* Menu links 15px with more space between lines, on desktop too */
 body #menu a{font-size:15px!important;line-height:1.3!important}
 #menu li{margin:0 0 20px}
+
+/* ---- Photo field: photographs float at different depths; the mouse moves them, hover brings one forward ---- */
+.field{position:relative;height:100svh;min-height:560px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--gutter) 30px}
+.field-items{position:absolute;inset:0}
+.fp{position:absolute;left:var(--l);top:var(--t);width:var(--w);display:block;transform:translate3d(var(--px,0),var(--py,0),0);transition:filter .6s ease,opacity .6s ease,transform .25s ease-out;will-change:transform;cursor:pointer}
+.fp img{display:block;width:100%;height:auto;animation:drift 14s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -1.7s)}
+.fp.d0{z-index:3;filter:none}
+.fp.d1{z-index:2;filter:blur(1.5px);opacity:.85}
+.fp.d2{z-index:1;filter:blur(3.5px);opacity:.6}
+.field.has-focus .fp:not(.on){filter:blur(4px);opacity:.45}
+.fp.on{z-index:5!important;filter:none!important;opacity:1!important}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(0,-14px)}}
+.field-centre{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;color:var(--fg);font-size:14.5px!important;pointer-events:none}
+.field .stage-info{position:relative;z-index:6}
+@media (max-width:700px){
+  .field{min-height:520px;padding-bottom:22px}
+  .fp{width:calc(var(--w) * 2.1)}
+  .fp:nth-child(n+8){display:none}
+}
+@media (prefers-reduced-motion:reduce){.fp img{animation:none}.fp{transition:none}}
+
+/* ---- Clean white: the whole site on white with black text ---- */
+:root{--bg:#fff;--fg:#000;--mute:rgba(0,0,0,.6);--line:rgba(0,0,0,.14)}
+body{background:#fff;color:#000}
+.site-header{background:rgba(255,255,255,.92)}
+.menu{background:#fff}
+.menu a{color:var(--mute)}.menu a:hover,.menu a:focus-visible{color:#000}
+.menu-btn{color:#000}
+.stage-meta,.stage-count{color:var(--mute)}
+.stage-link{border-bottom-color:rgba(0,0,0,.6)}.stage-link:hover{border-color:#000}
+.bigname .dim{color:rgba(0,0,0,.28)}
+.btn{border-color:#000;color:#000;background:transparent}.btn:hover{background:#000;color:#fff}
+.pillars a{color:#000}
+footer{border-top-color:var(--line)}
+::selection{background:#000;color:#fff}
+:focus-visible{outline-color:#000}
+.skip{background:#000;color:#fff}
+.atelier{color:#000}
+
+/* Phones: six photographs in a loose two-column stagger, clear of the caption */
+@media (max-width:700px){
+  .fp{width:34%}
+  .fp.d1{filter:blur(1px);opacity:.9}
+  .fp.d2{filter:blur(2px);opacity:.75}
+  .fp:nth-child(n+7){display:none}
+  .fp:nth-child(1){--l:5%!important;--t:5%!important}
+  .fp:nth-child(2){--l:62%!important;--t:3%!important;width:28%}
+  .fp:nth-child(3){--l:50%!important;--t:21%!important}
+  .fp:nth-child(4){--l:8%!important;--t:29%!important;width:28%}
+  .fp:nth-child(5){--l:6%!important;--t:47%!important}
+  .fp:nth-child(6){--l:58%!important;--t:45%!important;width:30%}
+  .field-centre{top:42%}
+}
