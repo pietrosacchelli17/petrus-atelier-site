@@ -133,8 +133,8 @@ if (cap && count && panels.length) {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const layout = tall => {
-    const W = tall ? 420 : 960, H = tall ? 540 : 560, cx = W / 2, cy = H / 2;
-    const R1 = tall ? 100 : 150, R2 = tall ? 80 : 128;
+    const W = tall ? 420 : 1200, H = tall ? 540 : 640, cx = W / 2, cy = H / 2;
+    const R1 = tall ? 100 : 190, R2 = tall ? 80 : 150;
     const pos = { petrus: [cx, cy] };
     const ang = [-90, 30, 150].map(a => a * Math.PI / 180);
     nodes.filter(n => n.kind === 'pillar').forEach(n => { const a = ang[n.hub]; pos[n.id] = [cx + R1 * Math.cos(a), cy + R1 * Math.sin(a)]; });
@@ -163,7 +163,11 @@ if (cap && count && panels.length) {
     edges = mkEdges(tall);
     host.textContent = '';
     const { W, H, pos } = layout(tall);
-    const svg = el('svg', { viewBox: tall ? `-48 0 ${W + 96} ${H}` : `-20 0 ${W + 40} ${H}`, class: 'brain-svg', role: 'img', 'aria-label': 'Network of Petrus Atelier disciplines' }, host);
+    const svg = el('svg', { viewBox: tall ? `-48 0 ${W + 96} ${H}` : `0 0 ${W} ${H}`, class: 'brain-svg', role: 'img', 'aria-label': 'Network of Petrus Atelier disciplines' }, host);
+    if (!tall) {
+      const rings = el('g', { class: 'brain-rings' }, svg);
+      [[130, ''], [270, '4 8'], [410, '2 10']].forEach(([r, d]) => el('circle', { cx: W / 2, cy: H / 2, r, class: 'ring', 'stroke-dasharray': d }, rings));
+    }
     const gl = el('g', {}, svg), gn = el('g', {}, svg);
     linkEls = {}; nodeEls = {};
     edges.forEach(([a, b]) => {
