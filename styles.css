@@ -549,3 +549,16 @@ a:hover{color:var(--accent)}
   .know-grid{grid-template-columns:1fr}
   .know-imgs,.know-nav{width:min(240px,70vw);max-width:none;margin-inline:0}
 }
+
+/* Keystone arch on the home page: smaller */
+.shot.mark img{width:min(100%,150px);height:auto;margin-inline:auto}
+
+/* Keystone lockup on the home page: name under the arch, same green */
+.shot.mark{text-align:center}
+.shot.mark figcaption{color:#7d8c74!important;font-size:22px!important;margin-top:12px;line-height:1}
+.shot.mark{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.shot.mark figcaption{position:static!important;writing-mode:horizontal-tb!important;transform:none!important;margin:12px 0 0!important;padding:0!important;text-align:center;width:auto}
+#main .shot.mark img{width:120px!important;max-width:120px!important;height:auto!important;max-height:none!important}
+#main .shot.mark figcaption{font-size:20px!important;color:#7d8c74!important;font-weight:400!important}
+
+@media (max-width:700px){#main .shot.mark img{width:100px!important;max-width:100px!important}#main .shot.mark figcaption{font-size:18px!important}}

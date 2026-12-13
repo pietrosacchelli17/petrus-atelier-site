@@ -312,6 +312,18 @@ tr.us td,.plan.pick,.fstep.end,.bub.me{background:var(--accent)!important;border
 .hero-mark span{font-size:22px;color:var(--accent);letter-spacing:.02em}
 @media (max-width:960px){.hero-mark{opacity:.35}}
 @media (max-width:620px){.hero-mark{display:none}}
+
+/* The arch in its true logo colour, and smaller */
+.hero-mark{width:min(14vw,150px)!important;right:6%!important}
+.hero-mark img{opacity:1!important}
+@media (max-width:960px){.hero-mark{opacity:1!important;width:110px!important;top:auto!important;bottom:28px;transform:none!important;right:5%!important}}
+
+/* Logo lockup: the arch with its name directly under it, same green */
+.hero-mark{gap:12px!important}
+.hero-mark span{display:block;color:#7d8c74!important;font-size:22px!important;font-weight:400;letter-spacing:.01em;line-height:1}
+@media (max-width:960px){.hero-mark span{font-size:18px!important}}
+.hero-mark{width:min(11vw,120px)!important}
+@media (max-width:960px){.hero-mark{width:90px!important}}
 </style>
 
 <div class="notice">Demo site. Example figures only.</div>
@@ -333,7 +345,7 @@ tr.us td,.plan.pick,.fstep.end,.bub.me{background:var(--accent)!important;border
     <div class="actions"><a class="btn cta" href="#pilot">Become a pilot partner</a><a class="btn ghost" href="#how">See how a job flows</a></div>
     <p class="small" style="margin-top:22px">Designed and built by Pietro Sacchelli.</p>
   </div>
-  <div class="hero-mark" aria-hidden="true"><img src="images/keystone-mark-sage.png" alt="" width="600" height="640"></div>
+  <div class="hero-mark" aria-hidden="true"><img src="images/keystone-mark-sage.png" alt="" width="600" height="640"><span>Keystone</span></div>
 </header>
 
 <section id="audience" class="audience">
