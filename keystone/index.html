@@ -338,6 +338,23 @@ tr.us td,.plan.pick,.fstep.end,.bub.me{background:var(--accent)!important;border
 .hero-mark span{display:block;font-family:Jost,'Hanken Grotesk',sans-serif!important;font-weight:500!important;font-size:clamp(22px,2.2vw,30px)!important;letter-spacing:.04em!important;color:#1d1d1b!important;text-transform:none!important;line-height:1}
 @media (max-width:960px){.hero-mark{opacity:1!important;right:5%!important}.hero-mark img{width:80px!important}.hero-mark span{font-size:20px!important}}
 @media (max-width:620px){.hero-mark{display:none!important}}
+
+/* Tighter: less empty space */
+section{padding-block:56px!important}
+.hero{padding-block:clamp(40px,6vw,72px) 56px!important}
+.hero h1{margin-bottom:20px!important}
+.hero .actions{margin-top:24px!important}
+.aud-grid{margin-top:28px!important}
+.aud{min-height:0!important}
+@media (max-width:700px){section{padding-block:44px!important}}
+
+/* "How it works": two columns, so the step text does not leave the right half empty */
+.walk{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 72px!important;margin-top:36px}
+.walk .wrow,.walk .wrow.flip{display:block!important}
+.walk .wrow .wtext{max-width:none!important}
+.walk .wrow figure,.walk .wrow .sheet-wrap{margin:0 0 20px}
+.walk .wrow:last-child{grid-column:1/-1}
+@media (max-width:860px){.walk{grid-template-columns:1fr;gap:40px!important}}
 </style>
 
 <div class="notice">Demo site. Example figures only.</div>

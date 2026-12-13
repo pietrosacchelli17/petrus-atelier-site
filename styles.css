@@ -571,3 +571,12 @@ a:hover{color:var(--accent)}
 #main .shot.mark img{width:112px!important;max-width:112px!important}
 #main .shot.mark figcaption{font-family:Jost,'Hanken Grotesk',sans-serif!important;font-weight:500!important;font-size:26px!important;letter-spacing:.04em!important;color:#1d1d1b!important;margin-top:16px!important}
 @media (max-width:700px){#main .shot.mark img{width:88px!important;max-width:88px!important}#main .shot.mark figcaption{font-size:22px!important}}
+
+/* Tighter: less empty space between sections */
+.panel.brain-first{min-height:0!important;padding-top:104px!important;padding-bottom:32px!important}
+.know{padding-top:56px!important;padding-bottom:48px!important}
+.know-thumbs{margin-top:28px!important}
+body.compact .panel{padding-block:40px!important}
+.brain{margin-top:20px!important}
+.brain-hint{margin-top:10px!important}
+footer{margin-top:0}
