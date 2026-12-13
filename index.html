@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;300;400;500&family=Tomorrow:wght@200&family=Jost:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=52">
+<link rel="stylesheet" href="styles.css?v=54">
 </head>
 <body class="compact">
 <div class="splash" data-splash aria-hidden="true">
@@ -47,6 +47,27 @@
     </div>
   </section>
 
+  <section class="kband" data-caption="Keystone" aria-label="Keystone">
+    <div class="kband-grid">
+      <div class="kband-text">
+        <p class="kband-making">In the making</p>
+        <p class="kband-eyebrow">Software for stone and joinery</p>
+        <h2 class="kband-title">One system for the whole job.</h2>
+        <p class="kband-lede">Quotes, projects and finance, from the first enquiry to the final snag. Built for stone and joinery companies, and suited to designers and developers too.</p>
+        <ul class="kband-list">
+          <li><b>Quote</b><span>Your own format, priced by material</span></li>
+          <li><b>Deliver</b><span>Timeline, tasks, snagging and handover</span></li>
+          <li><b>Get paid</b><span>Invoices, costs and margin on every job</span></li>
+        </ul>
+        <a class="kband-btn" href="#" data-site="keystone">What it's about <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="kband-logo">
+        <img src="images/keystone-arch.png" alt="" width="480" height="512">
+        <span>KEYSTONE</span>
+      </div>
+    </div>
+  </section>
+
   <section class="know" data-full aria-roledescription="carousel" aria-label="Photographs by Pietro Sacchelli">
   <div class="know-grid">
     <div class="know-photo">
@@ -73,9 +94,10 @@
       <h1 class="know-title" data-title>Beneath the Botín</h1>
       <p class="know-desc" data-desc>Under the Centro Botín, Renzo Piano&#x27;s arts centre on the bay of Santander: a ceiling of hexagon-patterned discs over the terrace, with the bay and hills beyond.</p>
       <dl class="know-facts" data-facts></dl>
-      <a class="know-link" data-link href="/psgallery/photo/santander-01">View photo <span aria-hidden="true">→</span></a>
+      <div class="know-actions"><a class="know-btn" href="/psgallery">Visit PS Gallery <span aria-hidden="true">→</span></a><a class="know-link" data-link href="/psgallery/photo/santander-01">View photo <span aria-hidden="true">→</span></a></div>
     </div>
-  </div>
+    <div class="know-side">
+      <p class="know-side-title">PS Gallery, photography archive</p>
   <div class="know-thumbs" data-thumbs>
       <button type="button" class="know-thumb" aria-label="Beneath the Botín"><img src="images/slides/01.jpg" alt="" loading="lazy"></button>
       <button type="button" class="know-thumb" aria-label="La Casa di Marmo"><img src="images/slides/02.jpg" alt="" loading="lazy"></button>
@@ -87,6 +109,8 @@
       <button type="button" class="know-thumb" aria-label="Emersa Console"><img src="images/slides/08.jpg" alt="" loading="lazy"></button>
       <button type="button" class="know-thumb" aria-label="Keeling House"><img src="images/slides/09.jpg" alt="" loading="lazy"></button>
       <button type="button" class="know-thumb" aria-label="Pine shore"><img src="images/slides/10.jpg" alt="" loading="lazy"></button>
+  </div>
+    </div>
   </div>
 </section>
 
@@ -101,31 +125,9 @@
 
   
 
-  <section class="panel sage" data-caption="Keystone">
-    <div class="inner">
-      <p class="eyebrow fi">Software for stone and joinery</p>
-      <h2 class="fi">Keystone</h2>
-      <p class="text fi">One system for quotes, projects and finance, from the first enquiry to the final snag. Built for stone and joinery companies, and suited to designers and developers too.</p>
-      <a class="btn fi" href="#" data-site="keystone">Visit Keystone</a>
-    </div>
-    <figure class="shot mark fi">
-      <img src="images/keystone-arch.png" alt="Keystone" width="480" height="512" loading="lazy">
-      <figcaption>KEYSTONE</figcaption>
-    </figure>
-  </section>
+  
 
-  <section class="panel" data-caption="PS Gallery">
-    <div class="inner">
-      <p class="eyebrow fi">Photography archive</p>
-      <h2 class="fi">PS Gallery</h2>
-      <p class="text fi">Architecture through observation. Composition, geometry, light, texture and spatial relationships, from different cities and countries.</p>
-      <a class="btn fi" href="#" data-site="psgallery">Visit PS Gallery</a>
-    </div>
-    <figure class="shot fi">
-      <img src="images/ps-gallery-botin.jpg" alt="A hexagon-patterned ceiling over a waterfront terrace at the Centro Botín, Santander" width="825" height="1100" loading="lazy">
-      <figcaption>Centro Botín, Santander, 2025</figcaption>
-    </figure>
-  </section>
+  
 
   <section class="panel" data-caption="Contact" id="contact">
     <div class="inner">
@@ -147,6 +149,6 @@
   </div>
 </footer>
 
-<script src="main.js?v=22" defer></script>
+<script src="main.js?v=23" defer></script>
 </body>
 </html>

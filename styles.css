@@ -625,3 +625,59 @@ footer{margin-top:0}
 .brain.has-active .brain-link:not(.on){opacity:.5}
 .brain-node.pillar .dot{fill:var(--accent)}
 .know-thumb{opacity:.7}
+
+/* Solid header, so nothing shows through it */
+.site-header{background:#fff!important}
+body.menu-open .site-header{background:transparent!important}
+
+/* Keystone: a strong band of its own */
+.kband{background:#1d2b1e;color:#fff;padding:72px var(--gutter)}
+.kband-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center;max-width:1400px;margin:0 auto}
+#main .kband-eyebrow{color:#b7c6ab!important}
+#main .kband-title{color:#fff!important;font-size:44px!important;line-height:1.1!important;margin:10px 0 18px}
+#main .kband-lede{color:rgba(255,255,255,.82)!important;font-size:17px!important;max-width:56ch}
+.kband-list{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:30px 0 34px}
+.kband-list li{border-top:3px solid #7d8c74;padding-top:12px}
+#main .kband-list b{display:block;font-size:18px!important;color:#fff}
+#main .kband-list span{color:rgba(255,255,255,.75)!important}
+#main .kband-btn{display:inline-block;background:#a85d3f;color:#fff!important;text-decoration:none;padding:15px 28px;font-size:16px!important}
+#main .kband-btn:hover{background:#8d4a31}
+.kband-logo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#eef1ec;padding:64px 24px;height:100%}
+.kband-logo img{width:170px;height:auto}
+#main .kband-logo span{font-family:Jost,'Hanken Grotesk',sans-serif!important;font-weight:500!important;font-size:38px!important;letter-spacing:.04em!important;color:#1d1d1b!important}
+
+/* Photo section: photo, description and contact sheet fill the width */
+.know-actions{display:flex;flex-wrap:wrap;gap:22px;align-items:center}
+#main .know-btn{display:inline-block;background:#000;color:#fff!important;text-decoration:none;padding:14px 24px}
+#main .know-btn:hover{background:var(--accent)}
+.know-side .know-thumbs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0;overflow:visible}
+.know-side .know-thumb{width:100%;height:auto;aspect-ratio:4/5;opacity:.85}
+.know-side .know-thumb.on,.know-side .know-thumb:hover{opacity:1}
+#main .know-side-title{margin-bottom:14px;color:var(--mute)}
+@media (min-width:1000px){
+  .know{padding-top:56px!important;padding-bottom:56px!important}
+  .know-grid{grid-template-columns:320px minmax(0,1fr) minmax(200px,300px)!important;gap:clamp(48px,5vw,88px)!important}
+}
+@media (max-width:999px){
+  .know-grid{grid-template-columns:1fr!important}
+  .know-side .know-thumbs{grid-template-columns:repeat(5,1fr)}
+}
+@media (max-width:860px){
+  .kband{padding:48px var(--gutter)}
+  .kband-grid{grid-template-columns:1fr;gap:32px}
+  #main .kband-title{font-size:30px!important}
+  .kband-list{grid-template-columns:1fr;gap:12px}
+  .kband-logo{padding:36px 16px}
+  .kband-logo img{width:110px}
+  #main .kband-logo span{font-size:26px!important}
+}
+/* A smaller brain on laptops */
+@media (min-width:1000px){
+  .brain{max-width:860px!important;margin-inline:auto!important}
+  .brain-node .lbl{font-size:17px!important}
+  .brain-node.pillar .lbl{font-size:20px!important}
+  .brain-node.core .lbl{font-size:25px!important}
+}
+
+#main .kband-making{display:inline-block;border:1px solid #b7c6ab;color:#dfe7d8!important;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+.kband-logo{padding:64px 44px!important;box-sizing:border-box}
