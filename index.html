@@ -12,9 +12,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;300;400;500&family=Tomorrow:wght@200&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=31">
+<link rel="stylesheet" href="styles.css?v=35">
 </head>
 <body class="compact">
+<div class="splash" data-splash aria-hidden="true">
+  <div class="splash-mark"><span class="splash-name"><span>P</span><span class="dim">etru</span><span>s</span></span><span class="splash-atelier">Atelier</span></div>
+</div>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
@@ -34,10 +37,20 @@
 </nav>
 
 <main id="main">
-<section class="stage" data-stage aria-roledescription="carousel" aria-label="Photographs by Pietro Sacchelli">
-  <div class="stage-imgs" data-imgs>
+<section class="panel brain-first" data-caption="Petrus Atelier" id="structure">
+    <div class="inner wide">
+      <p class="eyebrow fi">Petrus Atelier</p>
+      <h2 class="fi">A multidisciplinary practice.</h2>
+      <div class="brain fi" data-brain role="group" aria-label="How Petrus Atelier connects photography, systems and architecture"></div>
+      <p class="brain-hint fi">Hover or tap a node to follow its connections. Photography leads to PS Gallery, systems to Keystone.</p>
+      <noscript><p><a href="#" data-site="psgallery">PS Gallery</a> · <a href="#" data-site="keystone">Keystone</a></p></noscript>
+    </div>
+  </section>
+
+  <section class="full" data-full aria-roledescription="carousel" aria-label="Photographs by Pietro Sacchelli">
+  <div class="full-imgs" data-imgs>
     <img src="images/slides/01.jpg" alt="Beneath the Botín, Santander" data-name="Beneath the Botín" data-place="Santander · 2025" data-go="/psgallery/photo/santander-01">
-    <img src="images/slides/02.jpg" alt="La Casa di Marmo, Milan" data-name="La Casa di Marmo" data-place="Milan · 2026" data-go="/psgallery/photo/milan-01" loading="lazy">
+    <img src="images/slides/02.jpg" alt="La Casa di Marmo, Milan" data-name="La Casa di Marmo" data-place="Milan · 2026" data-go="/psgallery/photo/milan-01">
     <img src="images/slides/03.jpg" alt="Future Sink, Milan" data-name="Future Sink" data-place="Milan · 2022" data-go="/psgallery/photo/milan-02" loading="lazy">
     <img src="images/slides/04.jpg" alt="Finlandia Hall, Helsinki" data-name="Finlandia Hall" data-place="Helsinki · 2024" data-go="/psgallery/photo/helsinki-02" loading="lazy">
     <img src="images/slides/05.jpg" alt="A line of light, Naoshima" data-name="A line of light" data-place="Naoshima · 2018" data-go="/psgallery/photo/naoshima-01" loading="lazy">
@@ -47,15 +60,28 @@
     <img src="images/slides/09.jpg" alt="Keeling House, London" data-name="Keeling House" data-place="London · 2024" data-go="/psgallery/photo/london-07" loading="lazy">
     <img src="images/slides/10.jpg" alt="Pine shore, Helsinki" data-name="Pine shore" data-place="Helsinki" data-go="/psgallery/photo/helsinki-01" loading="lazy">
   </div>
-  <div class="stage-info">
-    <div class="stage-text" data-text>
-      <p class="stage-meta" data-meta>Santander · 2025</p>
-      <h1 class="stage-title" data-title>Beneath the Botín</h1>
+  <button type="button" class="full-arrow prev" aria-label="Previous photograph">←</button>
+  <button type="button" class="full-arrow next" aria-label="Next photograph">→</button>
+  <div class="full-info">
+    <div class="full-text" data-text>
+      <p class="full-meta" data-meta>Santander · 2025</p>
+      <h1 class="full-title" data-title>Beneath the Botín</h1>
+      <a class="full-link" data-link href="/psgallery/photo/santander-01">View photo <span aria-hidden="true">→</span></a>
     </div>
-    <div class="stage-right">
-      <a class="stage-link" data-link href="/psgallery/photo/santander-01">View photo <span aria-hidden="true">→</span></a>
-      <p class="stage-count" data-count>01 / 10</p>
-    </div>
+    <p class="full-count" data-count>01 / 10</p>
+  </div>
+  <div class="full-bar" aria-hidden="true"><span data-bar></span></div>
+  <div class="full-thumbs" data-thumbs>
+      <button type="button" class="full-thumb" aria-label="Beneath the Botín"><img src="images/slides/01.jpg" alt="" loading="lazy"></button>
+      <button type="button" class="full-thumb" aria-label="La Casa di Marmo"><img src="images/slides/02.jpg" alt="" loading="lazy"></button>
+      <button type="button" class="full-thumb" aria-label="Future Sink"><img src="images/slides/03.jpg" alt="" loading="lazy"></button>
+      <button type="button" class="full-thumb" aria-label="Finlandia Hall"><img src="images/slides/04.jpg" alt="" loading="lazy"></button>
+      <button type="button" class="full-thumb" aria-label="A line of light"><img src="images/slides/05.jpg" alt="" loading="lazy"></button>
+      <button type="button" class="full-thumb" aria-label="Barbican Centre"><img src="images/slides/06.jpg" alt="" loading="lazy"></button>
+      <button type="button" class="full-thumb" aria-label="Helsinki Airport"><img src="images/slides/07.jpg" alt="" loading="lazy"></button>
+      <button type="button" class="full-thumb" aria-label="Emersa Console"><img src="images/slides/08.jpg" alt="" loading="lazy"></button>
+      <button type="button" class="full-thumb" aria-label="Keeling House"><img src="images/slides/09.jpg" alt="" loading="lazy"></button>
+      <button type="button" class="full-thumb" aria-label="Pine shore"><img src="images/slides/10.jpg" alt="" loading="lazy"></button>
   </div>
 </section>
 
@@ -68,19 +94,9 @@
     </div>
   </section>
 
-  <section class="panel" data-caption="How it connects" id="structure">
-    <div class="inner wide">
-      <p class="eyebrow fi">How the brands connect</p>
-      <h2 class="fi">A multidisciplinary practice.</h2>
-      <div class="pillars three fi">
-        <div><h3>Photography</h3><p><a href="#" data-site="psgallery">PS Gallery</a></p><p>Research</p></div>
-        <div><h3>Systems</h3><p><a href="#" data-site="keystone">Keystone</a></p><p>Software</p><p>Technology</p></div>
-        <div><h3>Architecture</h3><p>Design</p><p>Interiors</p><p>Construction</p></div>
-      </div>
-    </div>
-  </section>
+  
 
-  <section class="panel" data-caption="Keystone">
+  <section class="panel sage" data-caption="Keystone">
     <div class="inner">
       <p class="eyebrow fi">Software for stone and joinery</p>
       <h2 class="fi">Keystone</h2>
@@ -89,6 +105,7 @@
     </div>
     <figure class="shot mark fi">
       <img src="images/keystone-mark-sage.png" alt="The Keystone logo" width="600" height="640" loading="lazy">
+      <figcaption>Keystone</figcaption>
     </figure>
   </section>
 
@@ -125,6 +142,6 @@
   </div>
 </footer>
 
-<script src="main.js?v=13" defer></script>
+<script src="main.js?v=18" defer></script>
 </body>
 </html>
