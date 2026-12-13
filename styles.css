@@ -562,3 +562,7 @@ a:hover{color:var(--accent)}
 #main .shot.mark figcaption{font-size:20px!important;color:#7d8c74!important;font-weight:400!important}
 
 @media (max-width:700px){#main .shot.mark img{width:100px!important;max-width:100px!important}#main .shot.mark figcaption{font-size:18px!important}}
+
+/* Keystone's real logo in the home page section */
+#main .shot.mark img{width:min(100%,300px)!important;max-width:300px!important}
+@media (max-width:700px){#main .shot.mark img{width:220px!important;max-width:220px!important}}
