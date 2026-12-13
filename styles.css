@@ -538,3 +538,14 @@ a:hover{color:var(--accent)}
 #main .know h1.know-title{font-size:28px!important;line-height:1.15!important}
 #main .know .know-arrow{font-size:18px!important}
 @media (max-width:860px){#main .know h1.know-title{font-size:22px!important}}
+
+/* Even smaller photograph, with the description on its right */
+.know-grid{grid-template-columns:300px minmax(0,1fr);justify-content:start;gap:clamp(32px,6vw,88px);align-items:start}
+.know-imgs{width:300px;max-height:none}
+.know-nav{width:300px}
+.know-text{padding-top:6px}
+.know-thumb{width:40px;height:50px}
+@media (max-width:860px){
+  .know-grid{grid-template-columns:1fr}
+  .know-imgs,.know-nav{width:min(240px,70vw);max-width:none;margin-inline:0}
+}
