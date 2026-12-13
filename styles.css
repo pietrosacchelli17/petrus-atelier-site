@@ -681,3 +681,19 @@ body.menu-open .site-header{background:transparent!important}
 
 #main .kband-making{display:inline-block;border:1px solid #b7c6ab;color:#dfe7d8!important;padding:6px 14px;border-radius:999px;margin-bottom:18px}
 .kband-logo{padding:64px 44px!important;box-sizing:border-box}
+
+/* Clean Keystone band: white, black text, no green block */
+.kband{background:#fff!important;color:#000;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#main .kband-title{color:#000!important}
+#main .kband-lede,#main .kband-list span{color:rgba(0,0,0,.68)!important}
+#main .kband-eyebrow{color:rgba(0,0,0,.55)!important}
+#main .kband-making{color:#000!important;border-color:rgba(0,0,0,.25)}
+#main .kband-list b{color:#000}
+.kband-list li{border-top:1px solid #000}
+#main .kband-btn{background:#000}
+#main .kband-btn:hover{background:#333}
+.kband-logo{background:transparent!important}
+
+/* "Petrus Atelier" in the header, a little bigger */
+html body header.site-header a.logo.logo{font-size:19px!important}
+@media (max-width:700px){html body header.site-header a.logo.logo{font-size:17px!important}}
