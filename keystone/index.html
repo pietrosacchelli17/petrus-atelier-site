@@ -3,7 +3,7 @@
 <title>Keystone — Quotes, projects and finance for stone and joinery</title>
 <link rel="icon" href="images/keystone-mark-sage.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;300;400;500&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@200;300;400;500&family=Jost:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap">
 <style>
 /* Keystone: white with black text, Hanken Grotesk, square corners, white and grey only. Same look as PS Gallery and the Petrus Atelier hub. */
 :root{
@@ -331,6 +331,13 @@ tr.us td,.plan.pick,.fstep.end,.bub.me{background:var(--accent)!important;border
 .hero-mark img{width:100%!important;height:auto!important;opacity:1!important}
 @media (max-width:960px){.hero-mark{width:220px!important;opacity:.9!important}}
 @media (max-width:620px){.hero-mark{display:none!important}}
+
+/* Stacked logo, like the app sign-in: arch above, KEYSTONE below */
+.hero-mark{width:auto!important;display:flex!important;flex-direction:column;align-items:center;gap:16px!important;right:8%!important}
+.hero-mark img{width:clamp(96px,9vw,128px)!important;height:auto!important}
+.hero-mark span{display:block;font-family:Jost,'Hanken Grotesk',sans-serif!important;font-weight:500!important;font-size:clamp(22px,2.2vw,30px)!important;letter-spacing:.04em!important;color:#1d1d1b!important;text-transform:none!important;line-height:1}
+@media (max-width:960px){.hero-mark{opacity:1!important;right:5%!important}.hero-mark img{width:80px!important}.hero-mark span{font-size:20px!important}}
+@media (max-width:620px){.hero-mark{display:none!important}}
 </style>
 
 <div class="notice">Demo site. Example figures only.</div>
@@ -352,7 +359,7 @@ tr.us td,.plan.pick,.fstep.end,.bub.me{background:var(--accent)!important;border
     <div class="actions"><a class="btn cta" href="#pilot">Become a pilot partner</a><a class="btn ghost" href="#how">See how a job flows</a></div>
     <p class="small" style="margin-top:22px">Designed and built by Pietro Sacchelli.</p>
   </div>
-  <div class="hero-mark" aria-hidden="true"><img src="images/keystone-logo-light.png" alt="" width="1200" height="400"></div>
+  <div class="hero-mark" aria-hidden="true"><img src="images/keystone-arch.png" alt="" width="480" height="512"><span>KEYSTONE</span></div>
 </header>
 
 <section id="audience" class="audience">
