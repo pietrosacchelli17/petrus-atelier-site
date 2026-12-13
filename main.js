@@ -47,53 +47,44 @@ if (cap && count && panels.length) {
   addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
 })();
 
-// Full-page photographs: crossfade with a slow drift, name and link on the photo, thumbnails, arrows,
-// keys, swipe, and a thin progress line that shows when the next one arrives.
+// Photographs with knowledge: one photograph at a time, smaller, beside what it is, where, when and who made it.
 (() => {
   const root = document.querySelector('[data-full]');
   if (!root) return;
   const imgs = [...root.querySelectorAll('[data-imgs] img')];
-  const thumbs = [...root.querySelectorAll('.full-thumb')];
+  const thumbs = [...root.querySelectorAll('.know-thumb')];
   const text = root.querySelector('[data-text]'), meta = root.querySelector('[data-meta]'), title = root.querySelector('[data-title]');
-  const link = root.querySelector('[data-link]'), count = root.querySelector('[data-count]'), bar = root.querySelector('[data-bar]');
+  const desc = root.querySelector('[data-desc]'), facts = root.querySelector('[data-facts]');
+  const link = root.querySelector('[data-link]'), count = root.querySelector('[data-count]');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const HOLD = 5500;
   let cur = 0, timer = 0, touchX = null;
   const pad = n => String(n).padStart(2, '0');
-  const progress = () => {
-    bar.style.animation = 'none'; void bar.offsetWidth;
-    if (!still) bar.style.animation = `fullbar ${HOLD}ms linear forwards`;
+  const fill = im => {
+    meta.textContent = `Photograph ${pad(imgs.indexOf(im) + 1)} / ${pad(imgs.length)}`;
+    title.textContent = im.dataset.name;
+    desc.textContent = im.dataset.about;
+    const rows = [['Place', im.dataset.where], ['Year', im.dataset.year], ['Building', im.dataset.building], ['Architect', im.dataset.architect], ['Subject', im.dataset.subject]].filter(r => r[1]);
+    facts.textContent = '';
+    rows.forEach(([k, v]) => { const d = document.createElement('div'); const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = v; d.append(dt, dd); facts.appendChild(d); });
+    link.href = im.dataset.go;
+    count.textContent = `${pad(imgs.indexOf(im) + 1)} / ${pad(imgs.length)}`;
   };
   const show = k => {
     k = (k + imgs.length) % imgs.length;
     if (k === cur) return;
-    imgs[cur].classList.remove('on');
-    imgs[k].classList.add('on');
+    imgs[cur].classList.remove('on'); imgs[k].classList.add('on');
     thumbs[cur].classList.remove('on'); thumbs[k].classList.add('on');
-    thumbs[k].scrollIntoView({ block: 'nearest', inline: 'center' });
     cur = k;
     text.classList.add('swap');
-    setTimeout(() => {
-      const im = imgs[k];
-      meta.textContent = im.dataset.place; title.textContent = im.dataset.name; link.firstChild.textContent = 'View photo ';
-      link.href = im.dataset.go;
-      count.textContent = `${pad(k + 1)} / ${pad(imgs.length)}`;
-      text.classList.remove('swap');
-    }, 300);
-    progress();
+    setTimeout(() => { fill(imgs[k]); text.classList.remove('swap'); }, 250);
   };
-  const start = () => { clearInterval(timer); if (!still) timer = setInterval(() => show(cur + 1), HOLD); progress(); };
+  const start = () => { clearInterval(timer); if (!still) timer = setInterval(() => show(cur + 1), 9000); };
   const go = d => { show(cur + d); start(); };
-  imgs[0].classList.add('on'); thumbs[0].classList.add('on');
+  imgs[0].classList.add('on'); thumbs[0].classList.add('on'); fill(imgs[0]);
   root.querySelector('.prev').addEventListener('click', () => go(-1));
   root.querySelector('.next').addEventListener('click', () => go(1));
   thumbs.forEach((t, i) => t.addEventListener('click', () => { show(i); start(); }));
   imgs.forEach(im => im.addEventListener('click', () => go(1)));
-  addEventListener('keydown', e => {
-    if (document.body.classList.contains('menu-open')) return;
-    if (e.key === 'ArrowRight') go(1);
-    if (e.key === 'ArrowLeft') go(-1);
-  });
   root.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
   root.addEventListener('touchend', e => {
     if (touchX === null) return;
