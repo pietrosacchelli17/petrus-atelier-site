@@ -580,3 +580,16 @@ body.compact .panel{padding-block:40px!important}
 .brain{margin-top:20px!important}
 .brain-hint{margin-top:10px!important}
 footer{margin-top:0}
+
+/* Phones: a smaller, calmer brain */
+@media (max-width:620px){
+  .brain{max-width:340px;margin-inline:auto!important}
+  .brain-link{stroke:rgba(0,0,0,.16)}
+  .brain-node.leaf .lbl{opacity:.85}
+}
+@media (max-width:620px){
+  .brain{max-width:none}
+  .brain-node .lbl{font-size:12.5px!important}
+  .brain-node.pillar .lbl{font-size:14px!important}
+  .brain-node.core .lbl{font-size:16px!important}
+}

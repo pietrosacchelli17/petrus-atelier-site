@@ -126,14 +126,15 @@ if (cap && count && panels.length) {
   ];
   const cross = [['photo', 'arch'], ['sys', 'arch'], ['photo', 'sys'], ['research', 'design'], ['archive', 'interiors'], ['software', 'construction'], ['stone', 'materials'], ['light', 'materials']];
   const by = Object.fromEntries(nodes.map(n => [n.id, n]));
-  const edges = [...nodes.filter(n => n.kind === 'pillar').map(n => ['petrus', n.id]), ...nodes.filter(n => n.parent).map(n => [n.parent, n.id]), ...cross];
+  const mkEdges = tall => [...nodes.filter(n => n.kind === 'pillar').map(n => ['petrus', n.id]), ...nodes.filter(n => n.parent).map(n => [n.parent, n.id]), ...(tall ? cross.slice(0, 3) : cross)];
+  let edges = mkEdges(false);
   const SITES_ = { keystone: 'keystone/', psgallery: '/psgallery' };
   const el = (name, attrs = {}, parent) => { const e = document.createElementNS(NS, name); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); if (parent) parent.appendChild(e); return e; };
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const layout = tall => {
-    const W = tall ? 420 : 960, H = tall ? 640 : 560, cx = W / 2, cy = H / 2;
-    const R1 = tall ? 118 : 150, R2 = tall ? 92 : 128;
+    const W = tall ? 420 : 960, H = tall ? 540 : 560, cx = W / 2, cy = H / 2;
+    const R1 = tall ? 100 : 150, R2 = tall ? 80 : 128;
     const pos = { petrus: [cx, cy] };
     const ang = [-90, 30, 150].map(a => a * Math.PI / 180);
     nodes.filter(n => n.kind === 'pillar').forEach(n => { const a = ang[n.hub]; pos[n.id] = [cx + R1 * Math.cos(a), cy + R1 * Math.sin(a)]; });
@@ -159,6 +160,7 @@ if (cap && count && panels.length) {
     const wantTall = host.clientWidth < 620;
     if (wantTall === tall) return;
     tall = wantTall;
+    edges = mkEdges(tall);
     host.textContent = '';
     const { W, H, pos } = layout(tall);
     const svg = el('svg', { viewBox: tall ? `-48 0 ${W + 96} ${H}` : `-20 0 ${W + 40} ${H}`, class: 'brain-svg', role: 'img', 'aria-label': 'Network of Petrus Atelier disciplines' }, host);
